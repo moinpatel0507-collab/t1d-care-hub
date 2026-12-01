@@ -23,11 +23,17 @@ img{max-width:100%}
 </style>
 <link rel="stylesheet" href="/styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>
+/* v7.8 install button: keep Chrome's install offer so the app can show its own button */
+window.__bip=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;document.documentElement.classList.add('can-install');});
+addEventListener('appinstalled',function(){window.__bip=null;document.documentElement.classList.remove('can-install');});
+</script>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="hero-top"><span class="ring" aria-hidden="true"></span><span class="eyebrow">T1D Care Hub</span><span class="hero-date" id="heroDate"></span></div>
+    <div class="hero-top"><span class="ring" aria-hidden="true"></span><span class="eyebrow">T1D Care Hub</span><span class="hero-date" id="heroDate"></span><button type="button" id="installBtn" class="small install-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg><span>Install app</span></button></div>
     <h1 id="heroTitle">Hello</h1>
     <p class="hero-sub" id="who">Shared between you and his mum. Glucose and insulin history stay in his CGM and pump apps.</p>
     <div class="hero-chips" id="heroChips"></div>
@@ -769,5 +775,12 @@ img{max-width:100%}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="/config.js"></script>
 <script type="module" src="/main.js"></script>
+<script>
+document.getElementById('installBtn').addEventListener('click',async function(){
+  var p=window.__bip; if(!p) return;
+  p.prompt(); try{ await p.userChoice; }catch(e){}
+  window.__bip=null; document.documentElement.classList.remove('can-install');
+});
+</script>
 </body>
 </html>
