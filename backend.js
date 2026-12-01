@@ -284,7 +284,7 @@ function showCode(code, onDone) {
     <div class="codebox" aria-label="Family code">${esc(code).split('').map(c => `<span>${c}</span>`).join('')}</div>
     <div class="gate-form"><div class="btns" style="justify-content:center"><button type="button" id="cpCode">Copy code</button>${navigator.share ? '<button type="button" id="shCode">Share</button>' : ''}</div>
     <button class="primary" type="button" id="goApp">Continue to the app</button><p class="gate-msg" aria-live="polite"></p></div>
-    <p class="muted" style="font-size:.85rem">You can find it again any time in Care plan → Family &amp; account.</p>`);
+    <p class="muted" style="font-size:.85rem">You can find it again any time in Setup &amp; family → Family &amp; account.</p>`);
   gate.querySelector('#cpCode').onclick = async () => { try { await navigator.clipboard.writeText(code); msg('Copied.'); } catch { msg('Copy it by hand: ' + code); } };
   const sh = gate.querySelector('#shCode'); if (sh) sh.onclick = () => navigator.share({ text: `Join our T1D Care Hub. Open ${location.origin}, create an account, tap Join family and enter this code: ${code}` }).catch(() => {});
   gate.querySelector('#goApp').onclick = onDone;
@@ -390,17 +390,17 @@ function addAccountChip() {
   const w = document.createElement('div'); w.id = 'acct'; w.className = 'acct';
   w.innerHTML = `<button type="button" class="acct-btn" aria-haspopup="true" aria-expanded="false"><span class="acct-av">${esc(meName.slice(0,1).toUpperCase())}</span><span class="acct-nm">${esc(meName)}</span></button>
     <div class="acct-menu" hidden><div class="acct-who">Signed in as <strong>${esc(meName)}</strong></div>
-    ${role === 'viewer' ? '' : '<a href="#plan" class="acct-item">Family code &amp; members</a>'}<button type="button" class="acct-item acct-out">Sign out</button></div>`;
+    ${role === 'viewer' ? '' : '<a href="#setup" class="acct-item">Family code &amp; members</a>'}<button type="button" class="acct-item acct-out">Sign out</button></div>`;
   top.appendChild(w);
   const btn = w.querySelector('.acct-btn'), menu = w.querySelector('.acct-menu');
   const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
   btn.onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); };
   document.addEventListener('click', (e) => { if (!w.contains(e.target)) close(); });
-  const fm = w.querySelector('a.acct-item'); if (fm) fm.onclick = () => { close(); setTimeout(() => document.querySelector('#v-plan .panel:last-child')?.scrollIntoView({ behavior: 'smooth' }), 150); };
+  const fm = w.querySelector('a.acct-item'); if (fm) fm.onclick = () => { close(); setTimeout(() => document.querySelector('#v-setup .panel:last-child')?.scrollIntoView({ behavior: 'smooth' }), 150); };
   w.querySelector('.acct-out').onclick = async () => { w.querySelector('.acct-out').textContent = 'Signing out…'; await idb.clear(); await supabase.auth.signOut(); location.reload(); };
 }
 function addFamilyPanel() {
-  const host = document.querySelector('#v-plan'); if (!host) return;
+  const host = document.querySelector('#v-setup'); if (!host) return;
   const p = document.createElement('div'); p.className = 'panel';
   p.innerHTML = `<div><h2>Family &amp; account</h2><div class="muted">Give this code to his mum. She creates her own account, then taps <em>Join family</em> and enters it.</div></div>
     <div class="strip" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">

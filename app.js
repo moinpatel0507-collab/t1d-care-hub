@@ -1303,7 +1303,7 @@ applyNight(); setInterval(applyNight, 60000); document.addEventListener("visibil
 
 
 /* ---------- version ---------- */
-const APP_VERSION = "7.4";
+const APP_VERSION = "7.5";
 document.querySelectorAll(".ver-n").forEach(e => e.textContent = APP_VERSION);
 { const nav=$("#nav"); if(nav && !nav.querySelector(".app-ver")){ const d=document.createElement("div"); d.className="app-ver nav-ver"; d.textContent="Version "+APP_VERSION; nav.insertBefore(d, $("#moreBtn")); } }
 
@@ -1565,7 +1565,7 @@ function setupItems(){
   const bkAge = lastBackup ? (Date.now()-lastBackup)/36e5 : null;
   return [
     {ok: !!F, t:"Family app", d: F ? "Signed in and sharing with the family" : "This copy isn't the family app, so nothing is shared", href:"#backup", skip: !F},
-    {ok: F ? F.members>=2 : null, t:"His mum has joined", d: F ? (F.members>=2 ? `${F.members} people in the family` : "Only you so far. Share the family code from Care plan") : "Family app only", href:"#plan"},
+    {ok: F ? F.members>=2 : null, t:"His mum has joined", d: F ? (F.members>=2 ? `${F.members} people in the family` : "Only you so far. Share the family code below (Family & account)") : "Family app only", href:"#plan"},
     {ok: F ? F.signupsClosed : null, t:"New sign-ups closed", d: F ? (F.signupsClosed===true ? "No one else can create an account" : F.signupsClosed===false ? "Anyone with the link can register. Turn off sign-ups in Supabase (Authentication → Sign In / Providers)" : "Couldn't check") : "Family app only"},
     {ok: bkAge!=null && bkAge<36, t:"Daily backup", d: bkAge==null ? "No backup yet" : bkAge<36 ? `Last backup ${ago(lastBackup)}` : `Last backup ${ago(lastBackup)}. Check backup-setup.sql was run in Supabase`, href:"#backup"},
     {ok: offsite ? (Date.now()-offsite)/36e5<36 : (F?false:null), t:"Off-site backup (GitHub)", d: offsite ? `Last copy ${ago(offsite)}` : F ? "Not seen yet. Add daily-backup.yml and its 3 secrets in GitHub" : "Family app only"},
@@ -1630,8 +1630,8 @@ async function pushOff(){
 
 /* ===== design v3 helpers ===== */
 const VIEW_TITLES = {glucose:["Glucose","His CGM data, patterns and what they mean"], food:["Food & drink","Meals, drinks and how they affect his glucose"], log:["History","Everything you've logged, and the clinic summary"],
-  supplies:["Supplies","Stock at home and the next delivery"], checks:["Growth & check-ups","Height, weight, eyes and teeth"], appts:["Appointments","GP, clinic, vaccinations and more"],
-  reports:["Reports","Round-ups to keep or share"], sites:["Sites & sensors","Log each change and where it went, so spots get rotated"], handover:["Handover","His sheet for anyone looking after him, and a record of each handover"], sick:["Sick day","What to do when he's unwell"], plan:["Care plan","His details, targets and contacts"], backup:["Backup","Keep a copy of everything"], setup:["Setup check","Is everything switched on and working?"], insulin:["Insulin","From his pump file: what the pump gave"], dayout:["Day out","Plan food, drinks and the bag before you go"]};
+  supplies:["Supplies","Stock at home and the next delivery"], checks:["Growth","Height and weight over time"], appts:["Appointments","GP, clinic, eyes, teeth, vaccinations and to-dos"],
+  reports:["Reports","Round-ups to keep or share"], sites:["Sites & sensors","Log each change and where it went, so spots get rotated"], handover:["Handover","His sheet for anyone looking after him, and a record of each handover"], sick:["Sick day","What to do when he's unwell"], plan:["Care plan","His details, targets and contacts"], backup:["Backup","Keep a copy of everything"], setup:["Setup & family","Is everything working, and who can see his app"], insulin:["Insulin","From his pump file: what the pump gave"], dayout:["Day out","Plan food, drinks and the bag before you go"]};
 for (const [k,[t,sub]] of Object.entries(VIEW_TITLES)) { const sec = document.getElementById("v-"+k); const ic = document.querySelector(`#nav a[href="#${k}"] .ic`); if(!sec || sec.querySelector(".view-head")) continue;
   const h = document.createElement("div"); h.className = "view-head"; h.innerHTML = `<span class="vh-ic">${ic?ic.outerHTML:""}</span><div><h1>${t}</h1><p>${sub}</p></div>`; sec.prepend(h);
   const bk = document.createElement("button"); bk.type = "button"; bk.className = "vh-back"; bk.setAttribute("aria-label","Back"); bk.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span>`; bk.addEventListener("click", goBack); sec.prepend(bk); }
@@ -1901,8 +1901,6 @@ function renderChecks(){
   $("#cStrip").innerHTML = [
     `<div class="stat"><span class="k">Height</span><span class="v">${H.length?H[0].h.toFixed(1)+" cm":"—"}</span><span class="n">${ch(H,"h","cm",1)}</span></div>`,
     `<div class="stat"><span class="k">Weight</span><span class="v">${W.length?W[0].w.toFixed(2)+" kg":"—"}</span><span class="n">${ch(W,"w","kg",2)}</span></div>`,
-    `<div class="stat ${e.cls}"><span class="k">Eye check</span><span class="v">${e.v}</span><span class="n">${e.n}</span></div>`,
-    `<div class="stat ${dn.cls}"><span class="k">Dental check</span><span class="v">${dn.v}</span><span class="n">${dn.n}</span></div>`
   ].join("");
   growthChart("#hChart", latestWith("h").reverse(), "h", "cm", 1);
   growthChart("#wChart", latestWith("w").reverse(), "w", "kg", 2);
@@ -2251,7 +2249,7 @@ function buildHandover(){
   ${snacks.length?`<div class="ho-box"><h2>His usual food and carbs</h2><p class="ho-small" style="margin-top:0">Write down what he eats and roughly how much, so we can count it.</p><table class="rp-table"><tbody>${snacks.map(f=>`<tr><td>${esc(f.name)}</td><td>${f.portion?esc(f.portion):""}</td><td style="text-align:right"><b>${f.carbs} g</b> carbs</td></tr>`).join("")}</tbody></table></div>`:""}
   <div class="rp-foot">Prepared by his parents on ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}. This sheet is a quick guide; if it differs from his healthcare plan from the diabetes team, follow that plan.</div>`;
 }
-$("#hoPreview").addEventListener("click", () => { $("#hoView").innerHTML = buildHandover(); $("#hoMsg").textContent = "Print it, or send the PDF. Give a copy to everyone who looks after him."; $("#hoDlg").showModal(); });
+$("#hoPreview")?.addEventListener("click", () => { $("#hoView").innerHTML = buildHandover(); $("#hoMsg").textContent = "Print it, or send the PDF. Give a copy to everyone who looks after him."; $("#hoDlg").showModal(); });
 $("#hoClose").addEventListener("click", () => $("#hoDlg").close());
 $("#hoPdf").addEventListener("click", async e => { const btn=e.currentTarget, msg=$("#hoMsg"); btn.disabled=true; msg.textContent="Making the PDF…";
   try { const r = await htmlToPdf(`<div class="report-paper print ho-paper">${buildHandover()}</div>`, `Handover-sheet-${(P("name")||"T1D").replace(/[^\w-]+/g,"-")}.pdf`); msg.textContent = r.status==="saved" ? "PDF saved." : ""; }
@@ -2333,7 +2331,7 @@ function tripItems(t){
   out.push(["meter","BG meter, strips, finger pricker and ketone strips","Plus spare meter batteries"]);
   out.push(["batt","Spare AA batteries for the pump",""]);
   out.push(["charger","Sensor transmitter charger and phone charger", t.abroad?"And a plug adapter":""]);
-  out.push(["plan","Printed care plan and handover sheet","Care plan → Handover sheet"]);
+  out.push(["plan","Printed care plan and handover sheet","Handover → Download PDF"]);
   out.push(["rx","Copy of his prescription and the diabetes team's numbers", P("teamOoh")?"Out of hours: "+P("teamOoh"):""]);
   if(t.flying){ out.push(["letter","Travel letter from his diabetes team","Ask a few weeks before. Shows security why you carry needles and liquids"]);
     out.push(["hand","All diabetes supplies in hand luggage","Split between two bags in case one goes missing"]);
@@ -2435,10 +2433,10 @@ function monthSummary(){
 }
 function renderMonthCard(){
   const el=$("#monthCard"); if(!el) return; const d=new Date(), key=`t1d-month-${d.getFullYear()}-${d.getMonth()}`; let hid=false; try { hid=!!localStorage.getItem(key); } catch {}
-  if(d.getDate()>7 || hid || log.length<5){ el.hidden=true; return; }
+  if(log.length<5){ el.hidden=true; return; }
   const m=monthSummary(); const diff=(x,y,good,unit="",dp=0)=> x==null||y==null ? "" : (()=>{ const v=x-y; if(Math.abs(v)<(dp?0.1:1)) return `<i>same as before</i>`; return `<i class="${(good?v>0:v<0)?"up":"down"}">${v>0?"▲":"▼"} ${Math.abs(v).toFixed(dp)}${unit}</i>`; })();
   el.hidden=false;
-  el.innerHTML = `<div class="ph"><h2>${esc(m.name)} in short</h2><button type="button" class="small" id="monthHide">Hide</button></div>
+  el.innerHTML = `<div class="ph"><h2>${esc(m.name)} in short</h2><span class="muted">last month</span></div>
     <div class="mo-grid">
       <div><span class="k">In range</span><b>${m.st?Math.round(m.st.tir)+"%":"–"}</b>${m.st&&m.sp?diff(m.st.tir,m.sp.tir,true,"%"):""}</div>
       <div><span class="k">Average</span><b>${m.st?m.st.mean.toFixed(1):"–"}</b>${m.st&&m.sp?diff(m.st.mean,m.sp.mean,false,"",1):""}</div>
@@ -2446,9 +2444,8 @@ function renderMonthCard(){
       <div><span class="k">Treated</span><b>${m.hyposLogged}</b><i>hypos logged</i></div>
     </div>
     <p class="muted" style="margin:0;font-size:.9rem">${[m.sites?`${m.sites} site change${m.sites===1?"":"s"}`:"", m.ill?`unwell on ${m.ill} day${m.ill===1?"":"s"}`:"", m.changes.length?`${m.changes.length} pump setting change${m.changes.length===1?"":"s"}`:"", m.labs.length?`HbA1c ${Math.round(m.labs[0].mmol)}`:"", !m.st?"No CGM data imported for that month":""].filter(Boolean).join(" · ") || "A quiet month."}</p>
-    <div class="btns"><button type="button" class="small primary" id="monthReport">Full report</button></div>`;
-  $("#monthHide").onclick = () => { try { localStorage.setItem(key,"1"); } catch {} el.hidden=true; };
-  $("#monthReport").onclick = () => { location.hash="reports"; setTimeout(()=>{ $("#rpPeriod").value="month"; renderReport(); },60); };
+    <div class="btns"><button type="button" class="small primary" id="monthReport">Full report for ${esc(m.name)}</button></div>`;
+  $("#monthReport").onclick = () => { $("#rpPeriod").value="month"; renderReport(); $("#reportView").scrollIntoView({behavior:"smooth"}); };
 }
 
 /* --- Read-only family view (grandparents) --- */
@@ -2577,6 +2574,13 @@ async function bedWrite(patch){ if(!canWrite) return toast("Saving isn't switche
 setInterval(() => { if(!document.hidden) renderBedtime(); }, 5*60e3);
 renderRotation(); renderBedtime();
 
+
+/* one page, one job (7.5) */
+$("#hoDetSave").addEventListener("click", async () => { if(!canWrite) return toast("Saving isn't switched on here");
+  const d={hoContacts:$("#p_hoContacts").value.trim(), hoKit:$("#p_hoKit").value.trim(), hoPump:$("#p_hoPump").value.trim()};
+  try { await base.set({...plan, ...d, updatedAt:Date.now()}); plan={...plan, ...d}; $("#hoDetState").textContent="Saved"; setTimeout(()=>$("#hoDetState").textContent="",2500); renderHandoverTab(); toast("Handover details saved"); } catch { toast("Couldn't save"); } });
+$("#bgNow").addEventListener("click", e => { if(e.target.closest("button,a")) return; location.hash="glucose"; });
+$("#rings").addEventListener("click", () => { location.hash="sites"; });
 /* tap outside a pop-up to close it */
 document.querySelectorAll("dialog").forEach(dg => dg.addEventListener("click", e => { if(e.target!==dg) return; const r=dg.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dg.close(); }));
 /* ---------- storage ---------- */

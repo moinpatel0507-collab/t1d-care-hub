@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>T1D Care Hub</title>
 <meta name="description" content="Family care hub for type 1 diabetes: food, glucose, supplies, sick days and check-ups.">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#FFF6EC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px/1.5 system-ui,sans-serif}
@@ -57,7 +57,7 @@ img{max-width:100%}
     <div class="nav-group">Settings</div>
     <a href="#plan" class="sec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg><span>Care plan</span></a>
     <a href="#backup" class="sec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg><span>Backup</span></a>
-    <a href="#setup" class="sec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Setup check</span></a>
+    <a href="#setup" class="sec"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Setup &amp; family</span></a>
     <button type="button" id="moreBtn" class="more" aria-expanded="false" aria-controls="moreSheet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
   </nav>
   <div id="moreSheet" class="sheet" hidden>
@@ -80,7 +80,7 @@ img{max-width:100%}
       <a href="#backup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg><span>Backup</span></a>
       <label class="night-sw"><span><b>Night mode at night</b><small>Dark from 9pm to 7am on this phone</small></span><input type="checkbox" id="nightAuto" role="switch"></label>
       <div class="app-ver" aria-hidden="false">T1D Care Hub · Version <span class="ver-n"></span></div>
-      <a href="#setup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Setup check</span><b class="sh-badge" id="bdgSetup" hidden></b></a>
+      <a href="#setup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Setup &amp; family</span><b class="sh-badge" id="bdgSetup" hidden></b></a>
     </div>
   </div>
 
@@ -93,7 +93,6 @@ img{max-width:100%}
     <div class="nudge" id="importNudge" role="status" hidden></div>
     <div class="today-top"><section class="rings" id="rings" aria-label="Infusion set and sensor"></section></div>
     <div class="strip" id="strip"></div>
-    <div class="panel month-card" id="monthCard" hidden></div>
     <div class="panel bed-card" id="bedCard" hidden></div>
     <div class="panel" id="comingPanel">
       <div><h2>Coming days</h2><div class="muted">What's due this week, and the times his past data says to keep an eye on. Patterns from the last 14 days, not predictions.</div></div>
@@ -106,11 +105,9 @@ img{max-width:100%}
         <button class="qt t-bg" data-q="bg"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"/><path d="M9.5 14.5h5"/></svg></span><span class="ql">BG</span><span class="qs">Finger-prick reading</span></button>
         <button class="qt t-food" data-q="food"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M18 21V3c-2.2 0-3.5 3-3.5 7h3.5"/></svg></span><span class="ql">Food</span><span class="qs">Meal or snack</span></button>
         <button class="qt t-drink" data-q="drink"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l-1.6 16.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8z"/><path d="M6.6 10h10.8"/></svg></span><span class="ql">Drink</span><span class="qs">Milk, water, juice</span></button>
-        <button class="qt t-low" data-q="hypo"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span><span class="ql">Hypo</span><span class="qs">Low and what you gave</span></button>
+        <button class="qt t-low" data-q="hypo"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span><span class="ql">Hypo</span><span class="qs">Already treated? Log it</span></button>
         <button class="qt t-high" data-q="high"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></span><span class="ql">High</span><span class="qs">Correction or high note</span></button>
         <button class="qt t-ket" data-q="ketones"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7 15h10"/></svg></span><span class="ql">Ketones</span><span class="qs">Blood ketone check</span></button>
-        <button class="qt t-blue" data-q="site"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ql">Site</span><span class="qs">New pod or infusion set</span></button>
-        <button class="qt t-blue" data-q="sensor"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></span><span class="ql">Sensor</span><span class="qs">New CGM sensor</span></button>
         <button class="qt t-high" data-q="ill"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg></span><span class="ql">Unwell</span><span class="qs">Illness or temperature</span></button>
         <button class="qt t-grey" data-q="activity"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="ql">Activity</span><span class="qs">Play, swimming, park</span></button>
         <button class="qt t-grey" data-q="note"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg></span><span class="ql">Note</span><span class="qs">Question for clinic</span></button>
@@ -221,7 +218,7 @@ img{max-width:100%}
     <div class="panel" id="a1cPanel"></div>
     <div class="panel" id="actPanel"></div>
     <div class="panel" id="bgPanel">
-      <div class="ph"><h2>Blood glucose checks</h2><button type="button" class="small primary" data-q2="bg">Log a BG</button></div>
+      <div class="ph"><h2>Blood glucose checks</h2></div>
       <div class="muted" style="font-size:.9rem">Finger-prick readings from his pump/meter file and the ones you log here. Useful when the CGM and how he seems don't match.</div>
       <div id="bgStats" class="bg-stats"></div>
       <ul class="bg-list" id="bgList"></ul>
@@ -252,7 +249,7 @@ img{max-width:100%}
     <div class="panel">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
         <div><h2>Today</h2><div class="muted">Carbs he actually ate, and what he drank.</div></div>
-        <div class="btns"><button class="primary" data-q2="food">Add food</button><button class="primary" data-q2="drink">Add drink</button></div>
+        
       </div>
       <div id="foodToday"></div>
     </div>
@@ -290,19 +287,19 @@ img{max-width:100%}
         <tbody id="gTable"></tbody>
       </table></div>
     </div>
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
-        <div><h2>Eye and dental check-ups</h2><div class="muted">Next due date is worked out from the last visit, unless the optician or dentist gave you a date. Everything you add here also shows in Appointments.</div></div>
-        <button class="primary" id="addCheck">Add appointment</button>
-      </div>
-      <div class="twochart" id="checkCols"></div>
-    </div>
   </section>
 
   <!-- APPOINTMENTS -->
   <section id="v-appts" class="view" hidden>
     <div class="strip" id="aStrip"></div>
     <div class="panel" id="todoPanel"></div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+        <div><h2>Eye and dental check-ups</h2><div class="muted">Next due date is worked out from the last visit, unless the optician or dentist gave you a date. </div></div>
+        <button class="primary" id="addCheck">Add appointment</button>
+      </div>
+      <div class="twochart" id="checkCols"></div>
+    </div>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
         <div><h2>Upcoming</h2><div class="muted">GP, diabetes clinic, vaccinations, hospital, dentist and more. Add questions to ask before you go.</div></div>
@@ -325,6 +322,7 @@ img{max-width:100%}
 
   <!-- REPORTS -->
   <section id="v-reports" class="view" hidden>
+    <div class="panel month-card" id="monthCard" hidden></div>
     <div class="panel">
       <div><h2>Reports</h2><div class="muted">A round-up for the two of you: how his glucose went, food, hypos, supplies and what's coming up. Download it as a PDF to keep or share.</div></div>
       <div class="grid2 rep-controls">
@@ -411,13 +409,6 @@ img{max-width:100%}
         <label>Diabetes team, daytime<span class="tel-row"><input id="p_teamDay" type="tel" inputmode="tel" placeholder="Phone number"><a class="btn call" data-call="p_teamDay" hidden>Call</a></span></label>
         <label>Diabetes team, out of hours<span class="tel-row"><input id="p_teamOoh" type="tel" inputmode="tel" placeholder="Phone number"><a class="btn call" data-call="p_teamOoh" hidden>Call</a></span></label>
       </section>
-      <section class="panel pl-sec pl-handover">
-        <div class="pl-h"><span class="pl-ic c-teal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h2"/></svg></span><div><h2>Nursery or childminder</h2><p>Extra details for the one-page handover sheet</p></div></div>
-        <label>Who to call first <small>names and mobile numbers, in order</small><textarea id="p_hoContacts" placeholder="e.g. Mum 07700 900123, Dad 07700 900456"></textarea></label>
-        <label>Where his hypo kit is <small>at the nursery or carer's home</small><input id="p_hoKit" placeholder="e.g. red bag in the office, labelled with his name"></label>
-        <label>Pump and sensor: what carers should know<textarea id="p_hoPump" placeholder="e.g. Don't remove the pump or sensor. If it beeps or falls off, call us. Don't give insulin."></textarea></label>
-        <div class="btns"><button type="button" class="primary" id="hoPreview">Handover sheet</button><span class="muted" style="align-self:center;font-size:.85rem">Save the care plan first so the sheet uses the latest details.</span></div>
-      </section>
       <section class="panel pl-sec">
         <div class="pl-h"><span class="pl-ic c-grey"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg></span><div><h2>Notes for the two of you</h2><p>Anything else worth remembering</p></div></div>
         <label class="sr-label"><span class="sr-only">Notes</span><textarea id="p_notes" placeholder="e.g. nursery keeps his hypo kit in the office"></textarea></label>
@@ -425,7 +416,6 @@ img{max-width:100%}
       </div>
       <div class="plan-bar"><span class="plan-state" id="planState">All saved</span><button class="primary" type="submit" id="savePlan">Save care plan</button></div>
     </form>
-    <div class="panel" id="viewerPanel"></div>
   </section>
 
   <!-- DAY OUT -->
@@ -483,6 +473,7 @@ img{max-width:100%}
       <ul class="setup-list" id="setupList"></ul>
     </div>
     <div class="panel" id="usagePanel"></div>
+    <div class="panel" id="viewerPanel"></div>
     <div class="panel" id="pushPanel">
       <div><h2>Phone notifications</h2><div class="muted">A buzz on this phone for: site change due, sensor change due, supplies to order, appointments today and tomorrow, a missed backup, and a Sunday summary of his week. Turn it on separately on each phone.</div></div>
       <div id="pushBody"></div>
@@ -513,8 +504,18 @@ img{max-width:100%}
       <div class="btns"><button type="button" class="primary" id="hoRecAdd">Record a handover</button></div>
       <ul class="ho-rec" id="hoRecList"></ul>
     </div>
+    <div class="panel" id="hoDetails">
+      <div class="ph"><h2>Handover details</h2><span class="muted" id="hoDetState"></span></div>
+      <div class="muted" style="font-size:.9rem">Only for the handover sheet. His hypo steps, signs and the team's numbers come from the Care plan.</div>
+      <div class="ho-fields">
+        <label>Who to call first <small>names and mobile numbers, in order</small><textarea id="p_hoContacts" placeholder="e.g. Mum 07700 900123, Dad 07700 900456"></textarea></label>
+        <label>Where his hypo kit is <small>at the nursery or carer's home</small><input id="p_hoKit" placeholder="e.g. red bag in the office, labelled with his name"></label>
+        <label>Pump and sensor: what carers should know<textarea id="p_hoPump" placeholder="e.g. Don't remove the pump or sensor. If it beeps or falls off, call us. Don't give insulin."></textarea></label>
+      </div>
+      <div class="btns"><button type="button" class="primary small" id="hoDetSave">Save details</button></div>
+    </div>
     <div class="panel">
-      <div class="ph"><h2>His handover sheet</h2><button type="button" class="small" onclick="location.hash='plan'">Edit details</button></div>
+      <div class="ph"><h2>His handover sheet</h2><button type="button" class="small" onclick="document.getElementById('hoDetails').scrollIntoView({behavior:'smooth'})">Edit details</button></div>
       <div class="btns"><button type="button" class="primary small" id="hoTabPdf">Download PDF</button><span class="muted" id="hoTabMsg" style="align-self:center;font-size:.85rem">Print it, or send it to whoever is looking after him.</span></div>
       <div class="rep-scroll"><div id="hoTab" class="report-paper ho-paper"></div></div>
     </div>

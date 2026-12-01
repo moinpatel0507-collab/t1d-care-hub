@@ -1125,6 +1125,11 @@ html[data-view="sites"]{--page:#0E7490;--page-soft:#DDF2F7}
 }
 .chip{font-size:max(.68rem,11px)}
 button[data-inc],button[data-dec]{min-width:40px;min-height:40px}
+/* one page, one job (7.5) */
+#favQuick, .panel:has(> * > #recent), .panel:has(#recent), .panel:has(#clinicText), #bgNow .bg-acts{display:none!important}
+#bgNow, #rings{cursor:pointer}
+.month-card[hidden]{display:none}
+.ho-fields{display:grid;gap:12px}
 
 /* ===== sign-in & family setup (family app) ===== */
 #authGate{position:fixed;inset:0;z-index:100;overflow-y:auto;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 24px max(14px,env(safe-area-inset-left,0px));
@@ -1209,3 +1214,85 @@ button[data-inc],button[data-dec]{min-width:40px;min-height:40px}
 .sync-pill{font:700 .75rem var(--body);padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .sync-pill.off{background:color-mix(in srgb,var(--c-orange) 16%,var(--surface));color:var(--c-orange)}
 .gate-viewer{display:grid;gap:8px;background:var(--sunk);border-radius:14px;padding:14px;margin-top:4px}.gate-viewer h2{margin:0;font-size:1rem}.gate-viewer button{width:100%;padding:12px}
+
+/* ================= DESIGN v7.8 · "Warm & playful" =================
+   Added on top of everything above, so it can be removed by deleting this block.
+   Light theme only for colours: night mode and the phone's dark setting keep the
+   existing dark colours (those rules are more specific, so they still win).
+   Fonts: Fredoka (headings) + Nunito (text), loaded in index.html. */
+:root{
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif; --mono:"Nunito",system-ui,sans-serif;
+  --bg:#FFF6EC; --surface:#FFFFFF; --sunk:#FBEFE3; --line:#F0E2D2; --fg:#2B2340; --muted:#6B5F7A;
+  --accent:#5B3BB5; --accent-soft:#ECE3FF; --accent-ink:#FFFFFF;
+  --ok:#1A7A4C; --ok-soft:#DFF5E8; --low:#B42318; --low-soft:#FFE1D2; --high:#8A5A00; --high-soft:#FFE9A8;
+  --urgent:#5B3BB5; --urgent-soft:#ECE3FF; --blue:#174A80; --blue-soft:#DDEEFF; --teal:#0E6B78; --teal-soft:#DDF3F0;
+  --grey-ink:#4A3F57; --grey-soft:#F3ECE4; --nav-bg:rgb(255 255 255 / .96); --warm:#C2410C; --warm-soft:#FFE3D8;
+  /* latest-glucose card: soft pastel by day */
+  --bc-ok:#8FD3B6; --bc-high:#FFD36E; --bc-none:#CDBDFF; --bc-ink:#2B2340; --bc-chip:rgb(255 255 255 / .75); --bc-old:rgb(255 255 255 / .65);
+  --press:0 3px 0 var(--line);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bc-ok:linear-gradient(135deg,#16A34A,#0F8A6A); --bc-high:linear-gradient(135deg,#D97706,#B45309); --bc-none:linear-gradient(135deg,#4F46E5,#6D28D9);
+  --bc-ink:#FFFFFF; --bc-chip:rgb(255 255 255 / .22); --bc-old:rgb(0 0 0 / .18); --press:none }}
+:root[data-theme="dark"]{
+  --bc-ok:linear-gradient(135deg,#16A34A,#0F8A6A); --bc-high:linear-gradient(135deg,#D97706,#B45309); --bc-none:linear-gradient(135deg,#4F46E5,#6D28D9);
+  --bc-ink:#FFFFFF; --bc-chip:rgb(255 255 255 / .22); --bc-old:rgb(0 0 0 / .18); --press:none }
+html[data-view="today"]{--page:#C2410C;--page-soft:#FFE3D8}
+
+body{font-family:var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:0}
+.hero h1,.view-head h1{font-weight:600!important;letter-spacing:0}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"])[data-view="today"] .hero h1{background:none!important;color:var(--fg)!important}}
+:root[data-theme="light"][data-view="today"] .hero h1{background:none!important;color:var(--fg)!important}
+.stat .v,.wk b,.gm .v,.rc-in b,.bg-v,.hy-time b{font-family:var(--display)!important;font-weight:600!important}
+
+/* rounder, softer cards that look tappable */
+.panel{border-radius:28px!important}
+.stat,.ring-card{border-radius:24px!important}
+.mpcard,.ckcard,.wk,.gm{border-radius:20px!important}
+.panel,.ring-card,.stat{box-shadow:var(--press)!important}
+button,.btn{font-weight:800}
+button.primary{box-shadow:0 3px 0 color-mix(in srgb,var(--page) 55%,#000)!important}
+button.primary:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--page) 55%,#000)!important}
+
+/* latest glucose: pastel by day, a strong red stays red */
+.bgnow{border-radius:32px!important}
+.bgnow.band-ok{background:var(--bc-ok)!important}
+.bgnow.band-high{background:var(--bc-high)!important}
+.bgnow.band-none{background:var(--bc-none)!important}
+.bgnow:not(.band-low){color:var(--bc-ink)}
+.bgnow:not(.band-low) .k,.bgnow:not(.band-low) .bg-src,.bgnow:not(.band-low) .bg-v small,.bgnow:not(.band-low) b.muted,
+.bgnow:not(.band-low) .bg-v,.bgnow:not(.band-low) .bg-arrow{color:var(--bc-ink)!important}
+.bgnow:not(.band-low) .chip{background:var(--bc-chip)!important;color:var(--bc-ink)!important}
+.bgnow:not(.band-low) .bg-old{background:var(--bc-old);color:var(--bc-ink)}
+.bgnow .bg-v{font-size:56px}
+
+/* He's low: same red, rounder and chunkier */
+.hypo-go{border-radius:24px!important}
+.hypo-go:not(.quiet){box-shadow:0 4px 0 #8A1C12!important}
+.hypo-go.quiet{border-radius:24px!important}
+
+/* infusion set + sensor rings */
+.ring-card:first-child{background:linear-gradient(180deg,var(--warm-soft),var(--surface) 70%)}
+.ring-card:last-child{background:linear-gradient(180deg,var(--teal-soft),var(--surface) 70%)}
+
+/* Log something: white tiles you can press */
+.qt{background:var(--surface)!important;border-radius:20px!important;box-shadow:var(--press)!important}
+.qt:hover{background:var(--sunk)!important}
+.qt:active{transform:translateY(2px)}
+.qt .qi{border-radius:14px!important}
+.qt .ql{font-weight:800}
+
+/* chips and pills */
+.chip,.agenda .when,.rot-pill,.sh-badge{font-weight:800}
+.agenda .when{background:var(--blue-soft);color:var(--blue)}
+
+/* bottom bar and sidebar */
+@media (max-width:1023px){ nav#nav{border-radius:28px!important;box-shadow:0 -2px 0 var(--line),0 10px 30px rgb(43 35 64 / .14)!important} nav#nav a,nav#nav .more{border-radius:20px!important;font-weight:800!important} }
+@media (min-width:1024px){ nav#nav{border-radius:28px!important} nav#nav .nav-brand{font-family:var(--display)} }
+.sheet-in{border-radius:28px!important}
+.sheet-in a .ic{border-radius:12px;background:var(--page-soft)}
+
+/* dialogs */
+dialog{border-radius:30px}
+input,select,textarea{border-radius:16px}
